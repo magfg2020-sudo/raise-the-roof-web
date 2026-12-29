@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Raise the Roof: build a paper town in your browser</title>
+<meta name="description" content="Draw a floor plan on the cutting mat and a paper house rises under a roof that always fits. Ten clients, ten wishes. Free, no account.">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+html, body { margin: 0; height: 100%; background: #33291f; color: #f1e8d6; font: 17px/1.5 system-ui, sans-serif; overflow: hidden; }
+canvas { display: block; touch-action: none; outline: none; }
+#wait { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #33291f; text-align: center; padding: 24px; }
+#wait h1 { margin: 0; font-size: clamp(30px, 6vw, 52px); line-height: 1.1; }
+#wait p { margin: 0; max-width: 34ch; }
+progress { width: min(320px, 70vw); height: 10px; accent-color: #d9573f; }
+</style>
+</head>
+<body>
+<canvas id="canvas">This browser cannot show the game.</canvas>
+<div id="wait"><h1>Raise the Roof</h1><p id="say">Draw a floor plan, and a paper house rises under a roof that always fits.</p><progress id="bar" max="1" value="0" aria-label="Loading"></progress></div>
+<script src="index.js"></script>
+<script>
+const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1236484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}), wait = document.getElementById('wait'), say = document.getElementById('say'), bar = document.getElementById('bar');
+const missing = Engine.getMissingFeatures({ threads: false });
+function fail(e) { bar.remove(); say.textContent = 'The game could not start here: ' + (e.message || e) + '. A newer Chrome, Edge, Firefox or Safari should work.'; }
+document.addEventListener('contextmenu', e => e.preventDefault());
+if (missing.length) fail(missing.join(', '));
+else engine.startGame({ onProgress: (now, all) => { if (all > 0) bar.value = now / all; } }).then(() => wait.remove(), fail);
+</script>
+</body>
+</html>
+
